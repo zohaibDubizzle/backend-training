@@ -9,3 +9,4 @@ My notes and exercises from backend training. One folder per day.
 - Week 1, Day 5: [Ruby tooling and testing](Week-1/Day-5/tooling-notes.md)
 - Week 1, Checkpoint: [Car stats CLI](Week-1/Checkpoint/README.md)
 - Week 2, Day 1: [Rails, conventions and the request lifecycle](Week-2/Day-1)
+- Week 2, Day 2: [CRUD API for cars](Week-2/Day-2)

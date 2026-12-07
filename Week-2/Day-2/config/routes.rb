@@ -1,0 +1,10 @@
+Rails.application.routes.draw do
+  get "up" => "rails/health#show", as: :rails_health_check
+  get "health" => "health#show"
+
+  namespace :api do
+    namespace :v1 do
+      resources :cars
+    end
+  end
+end
