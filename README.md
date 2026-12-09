@@ -11,3 +11,4 @@ My notes and exercises from backend training. One folder per day.
 - Week 2, Day 1: [Rails, conventions and the request lifecycle](Week-2/Day-1)
 - Week 2, Day 2: [CRUD API for cars](Week-2/Day-2)
 - Week 2, Day 3: [Dealers and cars: migrations, validations and seeds](Week-2/Day-3)
+- Week 2, DB Assignment: [AutoCare database schema design](Week-2/DB-Assignment/autocare-schema-design.md)
