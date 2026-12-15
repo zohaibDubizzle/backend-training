@@ -15,3 +15,4 @@ My notes and exercises from backend training. One folder per day.
 - Week 2, Day 4: [Associations, scopes and a dealer cars endpoint](Week-2/Day-4)
 - Week 2, Day 5: [Serialising, pagination and request specs](Week-2/Day-5)
 - Week 2, Checkpoint: [Inspections API](Week-2/Checkpoint)
+- Week 3, Day 1: [Login, Pundit and security](Week-3/Day-1)
