@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  car: one
+  result: MyString
+  score: 1
+  inspected_at: 2026-12-14 14:11:43
+
+two:
+  car: two
+  result: MyString
+  score: 1
+  inspected_at: 2026-12-14 14:11:43

@@ -16,3 +16,4 @@ My notes and exercises from backend training. One folder per day.
 - Week 2, Day 5: [Serialising, pagination and request specs](Week-2/Day-5)
 - Week 2, Checkpoint: [Inspections API](Week-2/Checkpoint)
 - Week 3, Day 1: [Login, Pundit and security](Week-3/Day-1)
+- Week 3, Day 2: [Performance: N+1, indexes and caching](Week-3/Day-2)
