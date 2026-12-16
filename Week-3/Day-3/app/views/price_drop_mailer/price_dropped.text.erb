@@ -1,0 +1,7 @@
+Good news!
+
+The <%= @car.year %> <%= @car.make %> <%= @car.model %> you are watching is now cheaper.
+
+Old price: <%= number_with_delimiter(@price_drop.old_price_cents / 100) %>
+New price: <%= number_with_delimiter(@price_drop.new_price_cents / 100) %>
+You save:  <%= number_with_delimiter((@price_drop.old_price_cents - @price_drop.new_price_cents) / 100) %>
