@@ -1,0 +1,1991 @@
+---
+openapi: 3.0.3
+info:
+  title: Cars API
+  version: v1
+servers:
+- url: "/"
+paths:
+  "/api/v1/cars":
+    get:
+      summary: index
+      tags:
+      - Cars
+      responses:
+        '200':
+          description: includes the dealer on each car
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        make:
+                          type: string
+                        model:
+                          type: string
+                        year:
+                          type: integer
+                        price_cents:
+                          type: integer
+                        status:
+                          type: string
+                        stale:
+                          type: boolean
+                        lock_version:
+                          type: integer
+                        dealer:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                            name:
+                              type: string
+                            city:
+                              type: string
+                          required:
+                          - id
+                          - name
+                          - city
+                      required:
+                      - id
+                      - make
+                      - model
+                      - year
+                      - price_cents
+                      - status
+                      - stale
+                      - lock_version
+                      - dealer
+                  meta:
+                    type: object
+                    properties:
+                      page:
+                        type: integer
+                      per_page:
+                        type: integer
+                      total:
+                        type: integer
+                      total_pages:
+                        type: integer
+                    required:
+                    - page
+                    - per_page
+                    - total
+                    - total_pages
+                required:
+                - data
+                - meta
+              example:
+                data:
+                - id: 341
+                  make: Toyota
+                  model: Car 0
+                  year: 2020
+                  price_cents: 1500000
+                  status: available
+                  stale: false
+                  lock_version: 0
+                  dealer:
+                    id: 155
+                    name: Test Motors
+                    city: Karachi
+                - id: 342
+                  make: Toyota
+                  model: Car 1
+                  year: 2020
+                  price_cents: 1500000
+                  status: available
+                  stale: false
+                  lock_version: 0
+                  dealer:
+                    id: 155
+                    name: Test Motors
+                    city: Karachi
+                - id: 343
+                  make: Toyota
+                  model: Car 2
+                  year: 2020
+                  price_cents: 1500000
+                  status: available
+                  stale: false
+                  lock_version: 0
+                  dealer:
+                    id: 155
+                    name: Test Motors
+                    city: Karachi
+                - id: 344
+                  make: Toyota
+                  model: Car 3
+                  year: 2020
+                  price_cents: 1500000
+                  status: available
+                  stale: false
+                  lock_version: 0
+                  dealer:
+                    id: 155
+                    name: Test Motors
+                    city: Karachi
+                - id: 345
+                  make: Toyota
+                  model: Car 4
+                  year: 2020
+                  price_cents: 1500000
+                  status: available
+                  stale: false
+                  lock_version: 0
+                  dealer:
+                    id: 155
+                    name: Test Motors
+                    city: Karachi
+                - id: 346
+                  make: Toyota
+                  model: Car 5
+                  year: 2020
+                  price_cents: 1500000
+                  status: available
+                  stale: false
+                  lock_version: 0
+                  dealer:
+                    id: 155
+                    name: Test Motors
+                    city: Karachi
+                - id: 347
+                  make: Toyota
+                  model: Car 6
+                  year: 2020
+                  price_cents: 1500000
+                  status: available
+                  stale: false
+                  lock_version: 0
+                  dealer:
+                    id: 155
+                    name: Test Motors
+                    city: Karachi
+                - id: 348
+                  make: Toyota
+                  model: Car 7
+                  year: 2020
+                  price_cents: 1500000
+                  status: available
+                  stale: false
+                  lock_version: 0
+                  dealer:
+                    id: 155
+                    name: Test Motors
+                    city: Karachi
+                - id: 349
+                  make: Toyota
+                  model: Car 8
+                  year: 2020
+                  price_cents: 1500000
+                  status: available
+                  stale: false
+                  lock_version: 0
+                  dealer:
+                    id: 155
+                    name: Test Motors
+                    city: Karachi
+                - id: 350
+                  make: Toyota
+                  model: Car 9
+                  year: 2020
+                  price_cents: 1500000
+                  status: available
+                  stale: false
+                  lock_version: 0
+                  dealer:
+                    id: 155
+                    name: Test Motors
+                    city: Karachi
+                meta:
+                  page: 1
+                  per_page: 10
+                  total: 12
+                  total_pages: 2
+      parameters:
+      - name: make
+        in: query
+        required: false
+        schema:
+          type: string
+        example: Honda
+      - name: max_price
+        in: query
+        required: false
+        schema:
+          type: integer
+        example: 1000000
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+        example: 2
+      - name: per_page
+        in: query
+        required: false
+        schema:
+          type: integer
+        example: 5
+      - name: q
+        in: query
+        required: false
+        schema:
+          type: string
+        example: City
+      security:
+      - bearerAuth: []
+      - {}
+    post:
+      summary: create
+      tags:
+      - Cars
+      responses:
+        '201':
+          description: puts the car under the logged-in user's dealer, ignoring dealer_id
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  make:
+                    type: string
+                  model:
+                    type: string
+                  year:
+                    type: integer
+                  price_cents:
+                    type: integer
+                  status:
+                    type: string
+                  stale:
+                    type: boolean
+                  lock_version:
+                    type: integer
+                  dealer:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                      name:
+                        type: string
+                      city:
+                        type: string
+                    required:
+                    - id
+                    - name
+                    - city
+                required:
+                - id
+                - make
+                - model
+                - year
+                - price_cents
+                - status
+                - stale
+                - lock_version
+                - dealer
+              example:
+                id: 355
+                make: Kia
+                model: Rio
+                year: 2021
+                price_cents: 900000
+                status: available
+                stale: false
+                lock_version: 0
+                dealer:
+                  id: 160
+                  name: Test Motors
+                  city: Karachi
+        '401':
+          description: stops old tokens working after the password changes
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      status:
+                        type: integer
+                      message:
+                        type: string
+                      details:
+                        type: object
+                        properties: {}
+                    required:
+                    - status
+                    - message
+                    - details
+                required:
+                - error
+              example:
+                error:
+                  status: 401
+                  message: Login required
+                  details: {}
+        '422':
+          description: returns 422 with the errors when the data is invalid
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      status:
+                        type: integer
+                      message:
+                        type: string
+                      details:
+                        type: object
+                        properties:
+                          make:
+                            type: array
+                            items:
+                              type: string
+                          model:
+                            type: array
+                            items:
+                              type: string
+                          year:
+                            type: array
+                            items:
+                              type: string
+                          price_cents:
+                            type: array
+                            items:
+                              type: string
+                        required:
+                        - make
+                        - model
+                        - year
+                        - price_cents
+                    required:
+                    - status
+                    - message
+                    - details
+                required:
+                - error
+              example:
+                error:
+                  status: 422
+                  message: Validation failed
+                  details:
+                    make:
+                    - can't be blank
+                    model:
+                    - can't be blank
+                    year:
+                    - must be greater than or equal to 1900
+                    price_cents:
+                    - must be greater than or equal to 0
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                car:
+                  type: object
+                  properties:
+                    make:
+                      type: string
+                    model:
+                      type: string
+                    year:
+                      type: integer
+                    price_cents:
+                      type: integer
+                  required:
+                  - make
+                  - model
+                  - year
+                  - price_cents
+                  - dealer_id
+              required:
+              - car
+            example:
+              car:
+                make: Kia
+                model: Rio
+                year: 2021
+                price_cents: 900000
+                dealer_id: 159
+      security:
+      - bearerAuth: []
+  "/api/v1/cars/{car_id}/inspections":
+    get:
+      summary: index
+      tags:
+      - Inspections
+      parameters:
+      - name: car_id
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 0
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+        example: 2
+      - name: per_page
+        in: query
+        required: false
+        schema:
+          type: integer
+        example: 5
+      responses:
+        '200':
+          description: returns the serialized fields
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        car_id:
+                          type: integer
+                        result:
+                          type: string
+                        score:
+                          type: integer
+                        inspected_at:
+                          type: string
+                      required:
+                      - id
+                      - car_id
+                      - result
+                      - score
+                      - inspected_at
+                  meta:
+                    type: object
+                    properties:
+                      page:
+                        type: integer
+                      per_page:
+                        type: integer
+                      total:
+                        type: integer
+                      total_pages:
+                        type: integer
+                    required:
+                    - page
+                    - per_page
+                    - total
+                    - total_pages
+                required:
+                - data
+                - meta
+              example:
+                data:
+                - id: 38
+                  car_id: 415
+                  result: fail
+                  score: 42
+                  inspected_at: '2026-12-15T12:02:36.516Z'
+                meta:
+                  page: 1
+                  per_page: 10
+                  total: 1
+                  total_pages: 1
+        '404':
+          description: returns 404 when the car does not exist
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      status:
+                        type: integer
+                      message:
+                        type: string
+                      details:
+                        type: object
+                        properties: {}
+                    required:
+                    - status
+                    - message
+                    - details
+                required:
+                - error
+              example:
+                error:
+                  status: 404
+                  message: Car not found
+                  details: {}
+      security:
+      - bearerAuth: []
+      - {}
+    post:
+      summary: create
+      tags:
+      - Inspections
+      parameters:
+      - name: car_id
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 0
+      responses:
+        '201':
+          description: ignores a car_id in the body and uses the one in the URL
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  car_id:
+                    type: integer
+                  result:
+                    type: string
+                  score:
+                    type: integer
+                  inspected_at:
+                    type: string
+                required:
+                - id
+                - car_id
+                - result
+                - score
+                - inspected_at
+              example:
+                id: 42
+                car_id: 421
+                result: pass
+                score: 70
+                inspected_at: '2026-12-16T11:02:36.000Z'
+        '401':
+          description: returns 401 for adding an inspection without a token
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      status:
+                        type: integer
+                      message:
+                        type: string
+                      details:
+                        type: object
+                        properties: {}
+                    required:
+                    - status
+                    - message
+                    - details
+                required:
+                - error
+              example:
+                error:
+                  status: 401
+                  message: Login required
+                  details: {}
+        '404':
+          description: returns 404 when the car does not exist
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      status:
+                        type: integer
+                      message:
+                        type: string
+                      details:
+                        type: object
+                        properties: {}
+                    required:
+                    - status
+                    - message
+                    - details
+                required:
+                - error
+              example:
+                error:
+                  status: 404
+                  message: Car not found
+                  details: {}
+        '422':
+          description: returns 422 when inspected_at is missing
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      status:
+                        type: integer
+                      message:
+                        type: string
+                      details:
+                        type: object
+                        properties:
+                          result:
+                            type: array
+                            items:
+                              type: string
+                          score:
+                            type: array
+                            items:
+                              type: string
+                          inspected_at:
+                            type: array
+                            items:
+                              type: string
+                        required:
+                        - inspected_at
+                    required:
+                    - status
+                    - message
+                    - details
+                required:
+                - error
+              example:
+                error:
+                  status: 422
+                  message: Validation failed
+                  details:
+                    result:
+                    - is not included in the list
+                    score:
+                    - must be in 0..100
+                    inspected_at:
+                    - can't be blank
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                inspection:
+                  type: object
+                  properties:
+                    result:
+                      type: string
+                    score:
+                      type: integer
+                    inspected_at:
+                      type: string
+                  required:
+                  - result
+                  - score
+                  - inspected_at
+              required:
+              - inspection
+            example:
+              inspection:
+                result: pass
+                score: 70
+                inspected_at: '2026-12-16T11:02:36Z'
+                car_id: 420
+      security:
+      - bearerAuth: []
+  "/api/v1/cars/{car_id}/inspections/{id}":
+    get:
+      summary: show
+      tags:
+      - Inspections
+      parameters:
+      - name: car_id
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 418
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 40
+      responses:
+        '200':
+          description: returns the inspection
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  car_id:
+                    type: integer
+                  result:
+                    type: string
+                  score:
+                    type: integer
+                  inspected_at:
+                    type: string
+                required:
+                - id
+                - car_id
+                - result
+                - score
+                - inspected_at
+              example:
+                id: 39
+                car_id: 416
+                result: pass
+                score: 80
+                inspected_at: '2026-12-15T12:02:36.523Z'
+        '404':
+          description: returns 404 when the inspection belongs to another car
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      status:
+                        type: integer
+                      message:
+                        type: string
+                      details:
+                        type: object
+                        properties: {}
+                    required:
+                    - status
+                    - message
+                    - details
+                required:
+                - error
+              example:
+                error:
+                  status: 404
+                  message: Inspection not found
+                  details: {}
+      security:
+      - bearerAuth: []
+      - {}
+  "/api/v1/cars/{car_id}/offers":
+    post:
+      summary: create
+      tags:
+      - Offers
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: false
+        schema:
+          type: string
+        example: key-123
+      - name: car_id
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 431
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                offer:
+                  type: object
+                  properties:
+                    buyer_name:
+                      type: string
+                    amount_cents:
+                      type: integer
+                  required:
+                  - buyer_name
+                  - amount_cents
+              required:
+              - offer
+            example:
+              offer:
+                buyer_name: Ali
+                amount_cents: 1400000
+      responses:
+        '201':
+          description: still creates offers when no key is sent
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  car_id:
+                    type: integer
+                  buyer_name:
+                    type: string
+                  amount_cents:
+                    type: integer
+                  status:
+                    type: string
+                  created_at:
+                    type: string
+                required:
+                - id
+                - car_id
+                - buyer_name
+                - amount_cents
+                - status
+                - created_at
+              example:
+                id: 56
+                car_id: 431
+                buyer_name: Ali
+                amount_cents: 1400000
+                status: open
+                created_at: '2026-12-16T12:02:36.952Z'
+        '404':
+          description: returns 404 for a sold car
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      status:
+                        type: integer
+                      message:
+                        type: string
+                      details:
+                        type: object
+                        properties: {}
+                    required:
+                    - status
+                    - message
+                    - details
+                required:
+                - error
+              example:
+                error:
+                  status: 404
+                  message: Car not found
+                  details: {}
+        '422':
+          description: rejects the same key sent with different data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      status:
+                        type: integer
+                      message:
+                        type: string
+                      details:
+                        type: object
+                        properties:
+                          buyer_name:
+                            type: array
+                            items:
+                              type: string
+                          amount_cents:
+                            type: array
+                            items:
+                              type: string
+                    required:
+                    - status
+                    - message
+                    - details
+                required:
+                - error
+              example:
+                error:
+                  status: 422
+                  message: Idempotency-Key was already used with different data
+                  details:
+                    buyer_name:
+                    - can't be blank
+                    amount_cents:
+                    - must be greater than 0
+  "/api/v1/cars/{id}":
+    delete:
+      summary: destroy
+      tags:
+      - Cars
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 358
+      responses:
+        '204':
+          description: deletes the car
+        '401':
+          description: returns 401 for delete without a token
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      status:
+                        type: integer
+                      message:
+                        type: string
+                      details:
+                        type: object
+                        properties: {}
+                    required:
+                    - status
+                    - message
+                    - details
+                required:
+                - error
+              example:
+                error:
+                  status: 401
+                  message: Login required
+                  details: {}
+        '404':
+          description: when deleting my car
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      status:
+                        type: integer
+                      message:
+                        type: string
+                      details:
+                        type: object
+                        properties: {}
+                    required:
+                    - status
+                    - message
+                    - details
+                required:
+                - error
+              example:
+                error:
+                  status: 404
+                  message: Car not found
+                  details: {}
+      security:
+      - bearerAuth: []
+    get:
+      summary: show
+      tags:
+      - Cars
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 0
+      responses:
+        '200':
+          description: returns the car with its dealer
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  make:
+                    type: string
+                  model:
+                    type: string
+                  year:
+                    type: integer
+                  price_cents:
+                    type: integer
+                  status:
+                    type: string
+                  stale:
+                    type: boolean
+                  lock_version:
+                    type: integer
+                  dealer:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                      name:
+                        type: string
+                      city:
+                        type: string
+                    required:
+                    - id
+                    - name
+                    - city
+                required:
+                - id
+                - make
+                - model
+                - year
+                - price_cents
+                - status
+                - stale
+                - lock_version
+                - dealer
+              example:
+                id: 353
+                make: Toyota
+                model: Corolla
+                year: 2020
+                price_cents: 1500000
+                status: available
+                stale: false
+                lock_version: 0
+                dealer:
+                  id: 156
+                  name: Test Motors
+                  city: Karachi
+        '404':
+          description: returns 404 when the car does not exist
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      status:
+                        type: integer
+                      message:
+                        type: string
+                      details:
+                        type: object
+                        properties: {}
+                    required:
+                    - status
+                    - message
+                    - details
+                required:
+                - error
+              example:
+                error:
+                  status: 404
+                  message: Car not found
+                  details: {}
+      security:
+      - bearerAuth: []
+      - {}
+    patch:
+      summary: update
+      tags:
+      - Cars
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 357
+      responses:
+        '200':
+          description: updates the car
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  make:
+                    type: string
+                  model:
+                    type: string
+                  year:
+                    type: integer
+                  price_cents:
+                    type: integer
+                  status:
+                    type: string
+                  stale:
+                    type: boolean
+                  lock_version:
+                    type: integer
+                  dealer:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                      name:
+                        type: string
+                      city:
+                        type: string
+                    required:
+                    - id
+                    - name
+                    - city
+                required:
+                - id
+                - make
+                - model
+                - year
+                - price_cents
+                - status
+                - stale
+                - lock_version
+                - dealer
+              example:
+                id: 356
+                make: Toyota
+                model: Corolla
+                year: 2020
+                price_cents: 1200000
+                status: sold
+                stale: false
+                lock_version: 1
+                dealer:
+                  id: 161
+                  name: Test Motors
+                  city: Karachi
+        '401':
+          description: returns 401 for update without a token
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      status:
+                        type: integer
+                      message:
+                        type: string
+                      details:
+                        type: object
+                        properties: {}
+                    required:
+                    - status
+                    - message
+                    - details
+                required:
+                - error
+              example:
+                error:
+                  status: 401
+                  message: Login required
+                  details: {}
+        '404':
+          description: when updating my car
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      status:
+                        type: integer
+                      message:
+                        type: string
+                      details:
+                        type: object
+                        properties: {}
+                    required:
+                    - status
+                    - message
+                    - details
+                required:
+                - error
+              example:
+                error:
+                  status: 404
+                  message: Car not found
+                  details: {}
+        '409':
+          description: returns 409 when someone else saved the car first
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      status:
+                        type: integer
+                      message:
+                        type: string
+                      details:
+                        type: object
+                        properties:
+                          current:
+                            type: object
+                            properties:
+                              id:
+                                type: integer
+                              make:
+                                type: string
+                              model:
+                                type: string
+                              year:
+                                type: integer
+                              price_cents:
+                                type: integer
+                              status:
+                                type: string
+                              stale:
+                                type: boolean
+                              lock_version:
+                                type: integer
+                              dealer:
+                                type: object
+                                properties:
+                                  id:
+                                    type: integer
+                                  name:
+                                    type: string
+                                  city:
+                                    type: string
+                                required:
+                                - id
+                                - name
+                                - city
+                            required:
+                            - id
+                            - make
+                            - model
+                            - year
+                            - price_cents
+                            - status
+                            - stale
+                            - lock_version
+                            - dealer
+                        required:
+                        - current
+                    required:
+                    - status
+                    - message
+                    - details
+                required:
+                - error
+              example:
+                error:
+                  status: 409
+                  message: Car was changed by someone else, reload and try again
+                  details:
+                    current:
+                      id: 274
+                      make: Toyota
+                      model: Corolla
+                      year: 2020
+                      price_cents: 1400000
+                      status: available
+                      stale: false
+                      lock_version: 1
+                      dealer:
+                        id: 144
+                        name: Test Motors
+                        city: Karachi
+        '422':
+          description: returns 422 when the data is invalid
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      status:
+                        type: integer
+                      message:
+                        type: string
+                      details:
+                        type: object
+                        properties:
+                          price_cents:
+                            type: array
+                            items:
+                              type: string
+                        required:
+                        - price_cents
+                    required:
+                    - status
+                    - message
+                    - details
+                required:
+                - error
+              example:
+                error:
+                  status: 422
+                  message: Validation failed
+                  details:
+                    price_cents:
+                    - must be greater than or equal to 0
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                car:
+                  type: object
+                  properties:
+                    price_cents:
+                      type: integer
+                    lock_version:
+                      type: integer
+                    status:
+                      type: string
+                  required:
+                  - price_cents
+              required:
+              - car
+            example:
+              car:
+                price_cents: 1200000
+                lock_version: 0
+                status: sold
+      security:
+      - bearerAuth: []
+  "/api/v1/dealers":
+    get:
+      summary: index
+      tags:
+      - Dealers
+      responses:
+        '200':
+          description: runs the same number of queries for 2 dealers and 10 dealers
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        city:
+                          type: string
+                        cars_count:
+                          type: integer
+                        users:
+                          type: array
+                          items:
+                            type: string
+                      required:
+                      - id
+                      - name
+                      - city
+                      - cars_count
+                      - users
+                  meta:
+                    type: object
+                    properties:
+                      page:
+                        type: integer
+                      per_page:
+                        type: integer
+                      total:
+                        type: integer
+                      total_pages:
+                        type: integer
+                    required:
+                    - page
+                    - per_page
+                    - total
+                    - total_pages
+                required:
+                - data
+                - meta
+              example:
+                data:
+                - id: 170
+                  name: Dealer 1
+                  city: Karachi
+                  cars_count: 1
+                  users:
+                  - owner170@test.com
+                - id: 171
+                  name: Dealer 2
+                  city: Karachi
+                  cars_count: 2
+                  users:
+                  - owner171@test.com
+                - id: 172
+                  name: Dealer 3
+                  city: Karachi
+                  cars_count: 1
+                  users:
+                  - owner172@test.com
+                - id: 173
+                  name: Dealer 4
+                  city: Karachi
+                  cars_count: 2
+                  users:
+                  - owner173@test.com
+                - id: 174
+                  name: Dealer 5
+                  city: Karachi
+                  cars_count: 3
+                  users:
+                  - owner174@test.com
+                - id: 175
+                  name: Dealer 6
+                  city: Karachi
+                  cars_count: 4
+                  users:
+                  - owner175@test.com
+                - id: 176
+                  name: Dealer 7
+                  city: Karachi
+                  cars_count: 5
+                  users:
+                  - owner176@test.com
+                - id: 177
+                  name: Dealer 8
+                  city: Karachi
+                  cars_count: 6
+                  users:
+                  - owner177@test.com
+                - id: 178
+                  name: Dealer 9
+                  city: Karachi
+                  cars_count: 7
+                  users:
+                  - owner178@test.com
+                - id: 179
+                  name: Dealer 10
+                  city: Karachi
+                  cars_count: 8
+                  users:
+                  - owner179@test.com
+                meta:
+                  page: 1
+                  per_page: 10
+                  total: 10
+                  total_pages: 1
+  "/api/v1/dealers/{dealer_id}/cars":
+    get:
+      summary: index
+      tags:
+      - Dealers
+      parameters:
+      - name: dealer_id
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 0
+      - name: make
+        in: query
+        required: false
+        schema:
+          type: string
+        example: Toyota
+      - name: max_price
+        in: query
+        required: false
+        schema:
+          type: integer
+        example: 2000000
+      responses:
+        '200':
+          description: filters the dealer's available cars by make and maximum price
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    make:
+                      type: string
+                    model:
+                      type: string
+                    year:
+                      type: integer
+                    price_cents:
+                      type: integer
+                    status:
+                      type: string
+                    stale:
+                      type: boolean
+                    lock_version:
+                      type: integer
+                    dealer:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        city:
+                          type: string
+                      required:
+                      - id
+                      - name
+                      - city
+                  required:
+                  - id
+                  - make
+                  - model
+                  - year
+                  - price_cents
+                  - status
+                  - stale
+                  - lock_version
+                  - dealer
+              example:
+              - id: 359
+                make: Toyota
+                model: Corolla
+                year: 2020
+                price_cents: 1000000
+                status: available
+                stale: false
+                lock_version: 0
+                dealer:
+                  id: 164
+                  name: Test Motors
+                  city: Karachi
+        '404':
+          description: returns 404 for an unknown dealer
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      status:
+                        type: integer
+                      message:
+                        type: string
+                      details:
+                        type: object
+                        properties: {}
+                    required:
+                    - status
+                    - message
+                    - details
+                required:
+                - error
+              example:
+                error:
+                  status: 404
+                  message: Dealer not found
+                  details: {}
+      security:
+      - bearerAuth: []
+      - {}
+  "/api/v1/login":
+    post:
+      summary: create
+      tags:
+      - Login
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+              required:
+              - email
+              - password
+            example:
+              email: " Owner@Test.com "
+              password: secret123
+      responses:
+        '201':
+          description: returns a token for the right password
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+                  expires_in:
+                    type: integer
+                  user:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                      email:
+                        type: string
+                      dealer_id:
+                        type: integer
+                    required:
+                    - id
+                    - email
+                    - dealer_id
+                required:
+                - token
+                - expires_in
+                - user
+              example:
+                token: eyJfcmFpbHMiOnsiZGF0YSI6Wzc2LCJOZVBXVzZvYzhlIl0sImV4cCI6IjIwMjYtMTItMTdUMDA6MDI6MzcuMDMzWiIsInB1ciI6IlVzZXJcbmFwaVxuNDMyMDAifX0=--f07cc87c0bbd56c03cbe745b7313a5979d37dd0f
+                expires_in: 43200
+                user:
+                  id: 76
+                  email: owner@test.com
+                  dealer_id: 203
+        '401':
+          description: returns 401 for a wrong password
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      status:
+                        type: integer
+                      message:
+                        type: string
+                      details:
+                        type: object
+                        properties: {}
+                    required:
+                    - status
+                    - message
+                    - details
+                required:
+                - error
+              example:
+                error:
+                  status: 401
+                  message: Invalid email or password
+                  details: {}
+  "/api/v1/offers/{id}/accept":
+    post:
+      summary: accept
+      tags:
+      - Offers
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 60
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties: {}
+            example: {}
+      responses:
+        '200':
+          description: lets the car's dealer accept it and marks the car sold
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  car_id:
+                    type: integer
+                  buyer_name:
+                    type: string
+                  amount_cents:
+                    type: integer
+                  status:
+                    type: string
+                  created_at:
+                    type: string
+                required:
+                - id
+                - car_id
+                - buyer_name
+                - amount_cents
+                - status
+                - created_at
+              example:
+                id: 57
+                car_id: 432
+                buyer_name: Ali
+                amount_cents: 1400000
+                status: accepted
+                created_at: '2026-12-16T12:02:36.956Z'
+        '401':
+          description: returns 401 without a token
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      status:
+                        type: integer
+                      message:
+                        type: string
+                      details:
+                        type: object
+                        properties: {}
+                    required:
+                    - status
+                    - message
+                    - details
+                required:
+                - error
+              example:
+                error:
+                  status: 401
+                  message: Login required
+                  details: {}
+        '404':
+          description: returns 404 for another dealer
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      status:
+                        type: integer
+                      message:
+                        type: string
+                      details:
+                        type: object
+                        properties: {}
+                    required:
+                    - status
+                    - message
+                    - details
+                required:
+                - error
+              example:
+                error:
+                  status: 404
+                  message: Offer not found
+                  details: {}
+        '409':
+          description: returns 409 when the offer was already accepted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      status:
+                        type: integer
+                      message:
+                        type: string
+                      details:
+                        type: object
+                        properties:
+                          offer_status:
+                            type: string
+                        required:
+                        - offer_status
+                    required:
+                    - status
+                    - message
+                    - details
+                required:
+                - error
+              example:
+                error:
+                  status: 409
+                  message: Offer can no longer be accepted
+                  details:
+                    offer_status: accepted
+      security:
+      - bearerAuth: []
+  "/api/v1/stats":
+    get:
+      summary: show
+      tags:
+      - Stats
+      responses:
+        '200':
+          description: builds fresh stats when a car is added or deleted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total:
+                    type: integer
+                  available:
+                    type: integer
+                  sold:
+                    type: integer
+                  average_price_cents:
+                    type: integer
+                  cars_by_make:
+                    type: object
+                    properties:
+                      Honda:
+                        type: integer
+                      Toyota:
+                        type: integer
+                    required:
+                    - Honda
+                    - Toyota
+                  generated_at:
+                    type: string
+                required:
+                - total
+                - available
+                - sold
+                - average_price_cents
+                - cars_by_make
+                - generated_at
+              example:
+                total: 3
+                available: 2
+                sold: 1
+                average_price_cents: 1500000
+                cars_by_make:
+                  Honda: 2
+                  Toyota: 1
+                generated_at: '2026-12-16T12:02:37.183Z'
+  "/api/v1/webhooks/inspections":
+    post:
+      summary: create
+      tags:
+      - Webhooks
+      parameters:
+      - name: X-Webhook-Signature
+        in: header
+        required: true
+        schema:
+          type: string
+        example: sha256=c7b7f23d67720192a91fb1990299b0c5ca07a043b93734a03311c907eaad36a0
+      - name: X-Webhook-Timestamp
+        in: header
+        required: true
+        schema:
+          type: integer
+        example: 1797421956
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                event_id:
+                  type: string
+                car_id:
+                  type: integer
+                result:
+                  type: string
+                score:
+                  type: integer
+                inspected_at:
+                  type: string
+              required:
+              - event_id
+              - car_id
+              - result
+              - score
+              - inspected_at
+            example:
+              event_id: evt_1
+              car_id: 1
+              result: pass
+              score: 90
+              inspected_at: '2026-12-01T10:00:00Z'
+      responses:
+        '200':
+          description: does no database work in the request
+          content:
+            text/html:
+              schema:
+                type: string
+              example: ''
+        '401':
+          description: rejects an old request replayed later
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      status:
+                        type: integer
+                      message:
+                        type: string
+                      details:
+                        type: object
+                        properties: {}
+                    required:
+                    - status
+                    - message
+                    - details
+                required:
+                - error
+              example:
+                error:
+                  status: 401
+                  message: Invalid signature
+                  details: {}
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
